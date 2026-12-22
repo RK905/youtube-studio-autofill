@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Studio Autofill",
+  "version": "1.0.0",
+  "description": "Pick a video from your JSON list and fill in its title, description, tags, category and made-for-kids setting in YouTube Studio.",
+  "permissions": ["storage", "scripting", "activeTab"],
+  "host_permissions": ["https://studio.youtube.com/*"],
+  "action": {
+    "default_title": "YouTube Studio Autofill",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+  },
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+}
