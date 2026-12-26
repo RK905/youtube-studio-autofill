@@ -8,9 +8,11 @@ Pick a video's title from a dropdown and click **Fill details**. It fills in the
 - tags (it opens "Show more" for you)
 - category
 - "made for kids" setting
+- release schedule (date and time, on the Visibility step)
 
 It's built for posting a series of Shorts: load the whole series once, and after each fill
-the extension ticks that video off and selects the next one.
+the extension ticks that video off and selects the next one
+(or, if it has a release time, once you've set its schedule).
 
 ![popup](docs/popup.png)
 
@@ -32,7 +34,22 @@ Works in Chrome, Edge, Brave and other Chromium browsers.
 2. In YouTube Studio, upload a video and stay on the **Details** step,
    or open an existing video's **Details** page.
 3. Choose the video in the dropdown and click **Fill details**.
-4. Look the form over, then click **Next** / **Save** in Studio as usual.
+4. Look the form over, then click **Next** / **Save** in Studio as usual,
+   or carry on below if the video has a release time.
+
+### Schedule releases
+
+1. Open **Release schedule**, choose the first day and type the posting times, e.g. `12pm, 2pm, 4pm`
+   for three videos a day, then click **Plan releases**. Every unfilled video gets the next free slot, in list order,
+   so 100 videos at three a day take 34 days. Times that have already passed today are skipped. You can change one video's **Release time** by itself,
+   or put `publishAt` in the JSON.
+2. After **Fill details**, click **Set schedule**. The extension goes to Studio's Visibility step,
+   opens **Schedule** and sets the date and time, then reads them back to check Studio took them.
+3. Check it, then click **Schedule** in Studio (on an existing video's Details page: **Done**, then **Save**).
+   The extension never clicks that last button for you.
+
+Times are in your computer's time zone. If the video open in Studio has a different title
+from the one selected, nothing is changed.
 
 The tick-boxes under **Video data** let you skip tags, category or made-for-kids.
 Loading a file with a title that's already in the list updates that video.
@@ -60,10 +77,11 @@ An array with one object per video:
 | `tags` | array of strings | Under 500 characters in total. A comma-separated string also works. |
 | `category` | string | The name as YouTube Studio shows it, e.g. `Education`, `Pets & Animals`, `Entertainment`. |
 | `madeForKids` | boolean | `true` / `false`. Leave it out to keep Studio's current choice. |
+| `publishAt` | string | Optional release time, e.g. `2027-01-15T17:00` (your local time). With an offset or `Z` (`2027-01-15T17:00:00Z`) it's converted to your local time. |
 
 The full YouTube API style (`{"videos": [{"snippet": {...}, "status": {...}}]}`) also loads:
-it reads `snippet.title`, `snippet.description`, `snippet.tags`, `snippet.categoryId`
-and `status.selfDeclaredMadeForKids`.
+it reads `snippet.title`, `snippet.description`, `snippet.tags`, `snippet.categoryId`,
+`status.selfDeclaredMadeForKids` and `status.publishAt`.
 
 ## Claude skill
 
@@ -80,12 +98,12 @@ Then ask something like: *"Write the YouTube metadata JSON for my 5-part Shorts 
 
 YouTube changes Studio's page code from time to time. After each fill, the status line says which
 fields worked, e.g. `title ✓ · description ✓ · tags ✗ (field not found)`. Fill any missed field by hand,
-and open an issue. The selectors are all in `fillStudio()` in [`extension/popup.js`](extension/popup.js).
+and open an issue. The selectors are all in `fillStudio()` and `scheduleStudio()` in [`extension/popup.js`](extension/popup.js).
 
 ## Privacy
 
 Everything stays in your browser (`chrome.storage.local`). The extension only runs on
-`studio.youtube.com` when you click **Fill details**, and it sends nothing anywhere.
+`studio.youtube.com` when you click **Fill details** or **Set schedule**, and it sends nothing anywhere.
 
 ## License
 

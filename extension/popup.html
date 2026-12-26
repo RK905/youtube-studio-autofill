@@ -14,13 +14,28 @@
     <label for="video">Video</label>
     <select id="video"></select>
     <div id="preview"></div>
+    <label for="when">Release time (your local time)</label>
+    <input type="datetime-local" id="when">
     <button id="fill" class="primary">Fill details</button>
+    <button id="schedule" class="secondary">Set schedule</button>
     <div id="status"></div>
   </section>
 
+  <details id="planner">
+    <summary>Release schedule</summary>
+    <p class="hint">Gives every unfilled video a release time, in list order, until they all have one.</p>
+    <label for="planStart">First day</label>
+    <input type="date" id="planStart">
+    <label for="planTimes">Posting times each day (your local time)</label>
+    <input type="text" id="planTimes" value="12pm, 2pm, 4pm">
+    <label for="planEvery">Post every … days (1 = daily)</label>
+    <input type="number" id="planEvery" min="1" step="1" value="1">
+    <div class="row"><button id="plan">Plan releases</button></div>
+  </details>
+
   <details id="data">
     <summary>Video data</summary>
-    <p class="hint">Load one or more JSON files (an array of <code>{title, description, tags, category, madeForKids}</code>). The full YouTube metadata format with <code>videos[].snippet</code> works too.</p>
+    <p class="hint">Load one or more JSON files (an array of <code>{title, description, tags, category, madeForKids, publishAt}</code>). The full YouTube metadata format with <code>videos[].snippet</code> works too.</p>
     <input type="file" id="file" accept=".json,application/json" multiple>
     <textarea id="paste" placeholder="…or paste JSON here"></textarea>
     <div class="row">
